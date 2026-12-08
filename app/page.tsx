@@ -32,27 +32,6 @@ const services = [
   },
 ];
 
-const projects = [
-  {
-    title: "The long way home",
-    type: "ANIMATION · SHORT FILM",
-    index: "01",
-    className: "project-frame--one",
-  },
-  {
-    title: "Dust to daylight",
-    type: "VFX · COMMERCIAL",
-    index: "02",
-    className: "project-frame--two",
-  },
-  {
-    title: "A softer kind of blue",
-    type: "COLOR · MUSIC VIDEO",
-    index: "03",
-    className: "project-frame--three",
-  },
-];
-
 export default function Home() {
   const [activeIndex, setActiveIndex] = useState(1);
 
@@ -99,6 +78,7 @@ export default function Home() {
             <a className="nav-link nav-link--about" href="#studio">
               About
             </a>
+            
           </nav>
 
           <a className="contact-link" href="#contact">
@@ -156,26 +136,6 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="hero-bottom">
-          <div className="slider-status" aria-live="polite">
-            <span className="slider-status-current">0{activeIndex + 1}</span>
-            <span className="slider-status-line" />
-            <span>03</span>
-          </div>
-          <div className="slider-dots" role="group" aria-label="Choose a service">
-            {services.map((service, index) => (
-              <button
-                aria-label={`Show ${service.name}`}
-                aria-pressed={index === activeIndex}
-                className={index === activeIndex ? "slider-dot is-current" : "slider-dot"}
-                key={service.number}
-                onClick={() => moveTo(index)}
-                type="button"
-              />
-            ))}
-          </div>
-         
-        </div>
       </section>
 
       <footer className="site-footer" id="contact">

@@ -483,93 +483,6 @@ button {
   opacity: 0;
 }
 
-.hero-bottom {
-  position: absolute;
-  z-index: 8;
-  right: clamp(23px, 4.2vw, 68px);
-  bottom: 27px;
-  left: clamp(23px, 4.2vw, 68px);
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  align-items: end;
-  animation: settle-in 900ms 500ms both;
-}
-
-.slider-status {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: rgba(255, 255, 255, 0.61);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.06em;
-}
-
-.slider-status-current {
-  color: #fff;
-}
-
-.slider-status-line {
-  display: block;
-  width: 37px;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.58);
-}
-
-.slider-dots {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-}
-
-.slider-dot {
-  width: 21px;
-  height: 21px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-}
-
-.slider-dot::after {
-  display: block;
-  width: 4px;
-  height: 4px;
-  margin: auto;
-  border: 1px solid #fff;
-  border-radius: 50%;
-  background: transparent;
-  content: "";
-  transition:
-    width 250ms ease,
-    border-radius 250ms ease,
-    background 250ms ease;
-}
-
-.slider-dot.is-current::after {
-  width: 18px;
-  border-radius: 8px;
-  background: #fff;
-}
-
-.scroll-cue {
-  display: flex;
-  align-items: center;
-  justify-self: end;
-  gap: 13px;
-  color: rgba(255, 255, 255, 0.75);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.09em;
-}
-
-.scroll-cue span {
-  font-family: var(--display);
-  font-size: 17px;
-  animation: nudge-down 1.8s ease-in-out infinite;
-}
-
 .studio-section,
 .work-section,
 .site-footer {
@@ -933,17 +846,6 @@ button {
   }
 }
 
-@keyframes nudge-down {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(5px);
-  }
-}
-
 @media (max-width: 900px) {
   .brand,
   .contact-link {
@@ -1088,31 +990,6 @@ button {
 
   .panel-collapsed {
     display: none;
-  }
-
-  .hero-bottom {
-    right: 20px;
-    bottom: 22px;
-    left: 20px;
-    grid-template-columns: auto 1fr auto;
-  }
-
-  .slider-dots {
-    gap: 3px;
-  }
-
-  .slider-status {
-    gap: 7px;
-    font-size: 8px;
-  }
-
-  .slider-status-line {
-    width: 22px;
-  }
-
-  .scroll-cue {
-    gap: 6px;
-    font-size: 7px;
   }
 
   .studio-section,

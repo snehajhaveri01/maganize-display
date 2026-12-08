@@ -1,6 +1,8 @@
-# Visual Creatures studio page
+# Magazine and studio pages
 
-A responsive Next.js recreation of the Visual Creatures services slider reference. The hero panels respond to hover, click, keyboard arrows, and touch navigation. The lower sections carry the same visual language into a studio introduction, selected work, and contact area.
+The home route recreates the Visual Creatures services slider. Its hero panels respond to hover, click, keyboard arrows, and touch navigation.
+
+The `/magazine` route adds a separate editorial showcase for the November 2026 Business Connect issue. It includes cover art, selected story previews, a page preview modal, and a link to the complete digital issue.
 
 ## Run locally
 
@@ -9,4 +11,4 @@ npm install
 npm run dev
 ```
 
-The service panel photography and Google Fonts load from their original remote hosts, so those assets need an internet connection.
+The magazine route includes local preview images from the issue. The studio panels and Google Fonts load from remote hosts, so those assets need an internet connection.
