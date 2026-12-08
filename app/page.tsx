@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 
 const services = [
   {
@@ -8,6 +14,9 @@ const services = [
     name: "Animation",
     display: "ANIM",
     blurb: "Worlds, characters, and images built to move.",
+    detail:
+      "We create expressive moving worlds, from the first visual idea through the final frame.",
+    capabilities: ["Character & world animation", "Motion design", "Look development"],
     image:
       "https://cdn.buttercms.com/iNfyQ2mSFS0M6g0Ttdp4",
     tint: "animation",
@@ -17,6 +26,9 @@ const services = [
     name: "VFX",
     display: "VFX",
     blurb: "Invisible craft. Impossible things made believable.",
+    detail:
+      "We blend practical photography and digital craft to make the impossible feel present.",
+    capabilities: ["Compositing & cleanup", "CG integration", "Visual development"],
     image:
       "https://images.red.com/stories/2023.11-redbull-vamos-vegas/07.jpg",
     tint: "vfx",
@@ -26,6 +38,9 @@ const services = [
     name: "Color",
     display: "COLOR",
     blurb: "A final world of tone, texture, and feeling.",
+    detail:
+      "We shape the final image with deliberate contrast, texture, and color.",
+    capabilities: ["Color grading", "Look creation", "Finishing"],
     image:
       "https://dapp.expert/uploads/local/2025/09/jJtM5YxHsYEazvl2fbrSAtTzqNRGq7Fdc8tGtKiU.webp",
     tint: "color",
@@ -34,20 +49,31 @@ const services = [
 
 export default function Home() {
   const [activeIndex, setActiveIndex] = useState(1);
+  const [openServiceIndex, setOpenServiceIndex] = useState<number | null>(null);
+  const serviceDialogRef = useRef<HTMLDialogElement>(null);
 
   const moveTo = useCallback((index: number) => {
     setActiveIndex((index + services.length) % services.length);
   }, []);
 
   useEffect(() => {
+    const dialog = serviceDialogRef.current;
+    if (!dialog) return;
+
+    if (openServiceIndex !== null && !dialog.open) dialog.showModal();
+    if (openServiceIndex === null && dialog.open) dialog.close();
+  }, [openServiceIndex]);
+
+  useEffect(() => {
     const handleKeydown = (event: KeyboardEvent) => {
+      if (openServiceIndex !== null) return;
       if (event.key === "ArrowRight") moveTo(activeIndex + 1);
       if (event.key === "ArrowLeft") moveTo(activeIndex - 1);
     };
 
     window.addEventListener("keydown", handleKeydown);
     return () => window.removeEventListener("keydown", handleKeydown);
-  }, [activeIndex, moveTo]);
+  }, [activeIndex, moveTo, openServiceIndex]);
 
   return (
     <main id="top">
@@ -91,24 +117,27 @@ export default function Home() {
           style={{ "--active-index": activeIndex } as CSSProperties}
         >
           {services.map((service, index) => (
-            <button
-              aria-label={`${service.number} ${service.name}: ${service.blurb}`}
-              aria-pressed={index === activeIndex}
+            <div
               className={`service-panel service-panel--${service.tint}${
                 index === activeIndex ? " is-active" : ""
               }`}
               key={service.number}
-              onClick={() => moveTo(index)}
-              onFocus={() => moveTo(index)}
               onMouseEnter={() => moveTo(index)}
               style={{ "--panel-index": index } as CSSProperties}
-              type="button"
             >
               <span className="panel-media" aria-hidden="true">
                 <img src={service.image} alt="" />
               </span>
               <span className="panel-shade" aria-hidden="true" />
               <span className="panel-grain" aria-hidden="true" />
+              <button
+                aria-label={`Select ${service.name}`}
+                aria-pressed={index === activeIndex}
+                className="panel-select"
+                onClick={() => moveTo(index)}
+                onFocus={() => moveTo(index)}
+                type="button"
+              />
               <span className="panel-content">
                 <span className="panel-topline">
                   <span>{service.number}</span>
@@ -122,21 +151,75 @@ export default function Home() {
                 <span className="panel-spacer" />
                 <span className="panel-title-row">
                   <span className="panel-title">{service.display}</span>
-                  <span className="panel-arrow" aria-hidden="true">
+                  <button
+                    aria-label={`Explore ${service.name} services`}
+                    aria-haspopup="dialog"
+                    aria-expanded={openServiceIndex === index}
+                    className="panel-arrow"
+                    onClick={() => setOpenServiceIndex(index)}
+                    type="button"
+                  >
                     ↗
-                  </span>
+                  </button>
                 </span>
-              
               </span>
               <span className="panel-collapsed" aria-hidden="true">
                 <span>{service.number}</span>
                 <span>{service.name.toUpperCase()}</span>
               </span>
-            </button>
+            </div>
           ))}
         </div>
-
       </section>
+
+      <dialog
+        aria-labelledby="service-dialog-title"
+        className="service-dialog"
+        onCancel={(event) => {
+          event.preventDefault();
+          setOpenServiceIndex(null);
+        }}
+        onClick={(event) => {
+          if (event.target !== event.currentTarget) return;
+          const bounds = event.currentTarget.getBoundingClientRect();
+          const outsideDialog =
+            event.clientX < bounds.left ||
+            event.clientX > bounds.right ||
+            event.clientY < bounds.top ||
+            event.clientY > bounds.bottom;
+          if (outsideDialog) setOpenServiceIndex(null);
+        }}
+        ref={serviceDialogRef}
+      >
+        {openServiceIndex !== null && (
+          <div className="service-dialog-content">
+            <div className="service-dialog-topline">
+              <span>{services[openServiceIndex].number}</span>
+              <span>STUDIO SERVICES</span>
+              <button
+                aria-label="Close service details"
+                className="service-dialog-close"
+                onClick={() => setOpenServiceIndex(null)}
+                type="button"
+              >
+                ×
+              </button>
+            </div>
+            <p className="service-dialog-kicker">{services[openServiceIndex].name}</p>
+            <h2 id="service-dialog-title">
+              {services[openServiceIndex].display}
+            </h2>
+            <p className="service-dialog-copy">
+              {services[openServiceIndex].detail}
+            </p>
+            <ul className="service-dialog-capabilities">
+              {services[openServiceIndex].capabilities.map((capability) => (
+                <li key={capability}>{capability}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </dialog>
 
       <footer className="site-footer" id="contact">
         <div className="footer-main">
