@@ -101,9 +101,7 @@ export default function Home() {
                 {service.name}
               </button>
             ))}
-            <a className="nav-link nav-link--about" href="#studio">
-              About
-            </a>
+           
             
           </nav>
 
